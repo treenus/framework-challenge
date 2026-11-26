@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOMAD-7 · Support FAQ</title>
+
+  <!-- Fomantic UI -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.3/dist/semantic.min.css" />
+
+  <style>
+    :root {
+      --bg:        #05070d;
+      --panel:     rgba(14, 22, 38, 0.72);
+      --panel-hi:  rgba(20, 34, 58, 0.9);
+      --line:      rgba(0, 229, 255, 0.28);
+      --line-hi:   rgba(0, 229, 255, 0.75);
+      --cyan:      #00e5ff;
+      --violet:    #a06bff;
+      --text:      #d7e6f5;
+      --muted:     #7d93ab;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      min-height: 100%;
+    }
+
+    /* ---- Ambient background: grid + glow ---- */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.055) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(600px 340px at 15% -5%, rgba(0, 229, 255, 0.16), transparent 70%),
+        radial-gradient(560px 320px at 88% 8%, rgba(160, 107, 255, 0.14), transparent 70%);
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 88px 24px 120px;
+    }
+
+    /* ---- Header ---- */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 16px;
+      background: rgba(0, 229, 255, 0.05);
+      margin-bottom: 26px;
+    }
+    .eyebrow .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    h1.title {
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      background: linear-gradient(100deg, #ffffff 0%, var(--cyan) 55%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 42px rgba(0, 229, 255, 0.22);
+    }
+
+    .subtitle {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 52ch;
+      line-height: 1.65;
+      margin: 0 0 54px;
+    }
+
+    /* ---- Accordion panels ---- */
+    .ui.styled.accordion {
+      width: 100%;
+      box-shadow: none;
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .ui.styled.accordion .title,
+    .ui.styled.accordion .accordion .title {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 22px 24px;
+      margin-bottom: 14px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease, background 0.25s ease,
+                  box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .ui.styled.accordion .title:hover,
+    .ui.styled.accordion .title.active {
+      color: var(--text);
+      border-color: var(--line-hi);
+      background: var(--panel-hi);
+      box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.18), 0 12px 34px -14px rgba(0, 229, 255, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .ui.styled.accordion .title:hover .q,
+    .ui.styled.accordion .title.active .q {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      text-decoration-color: var(--line-hi);
+      text-decoration-thickness: 1px;
+    }
+
+    .ui.styled.accordion .title .q { flex: 1 1 auto; }
+
+    /* replace Fomantic's default dropdown icon */
+    .ui.styled.accordion .title > .dropdown.icon {
+      position: static;
+      flex: 0 0 auto;
+      margin: 0;
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-size: 0.85rem;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .ui.styled.accordion .title.active > .dropdown.icon {
+      transform: rotate(90deg);
+      background: rgba(0, 229, 255, 0.12);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.5);
+    }
+
+    /* answer body */
+    .ui.styled.accordion .content {
+      padding: 0 24px 22px 24px;
+      margin: -6px 0 14px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.72;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 0 14px 14px;
+      background: rgba(9, 15, 27, 0.6);
+    }
+    .ui.styled.accordion .content p { margin: 0; }
+    .ui.styled.accordion .content strong { color: var(--text); font-weight: 600; }
+
+    /* ---- Footer ---- */
+    .footer {
+      margin-top: 64px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(0, 229, 255, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .footer a { color: var(--cyan); text-decoration: none; }
+    .footer a:hover { text-shadow: 0 0 12px rgba(0, 229, 255, 0.7); }
+
+    @media (max-width: 520px) {
+      .page { padding: 60px 18px 90px; }
+      .ui.styled.accordion .title { padding: 18px 16px; gap: 12px; font-size: 0.96rem; }
+      .ui.styled.accordion .content { padding: 0 16px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page">
+    <span class="eyebrow"><span class="dot"></span> NOMAD-7 Support</span>
+
+    <h1 class="title">Frequently<br />Asked Questions</h1>
+    <p class="subtitle">
+      Everything you need to know about your autonomous delivery unit — from
+      battery life to what happens when a raccoon blocks the sidewalk.
+    </p>
+
+    <div class="ui styled fluid accordion">
+
+      <div class="title">
+        <span class="q">How does NOMAD-7 find my address?</span>
+        <i class="dropdown icon"></i>
+      </div>
+      <div class="content">
+        <p>
+          NOMAD-7 combines <strong>GPS, LiDAR, and a live street-map mesh</strong> to
+          navigate to your door. You'll get a tracking link the moment it leaves the
+          kitchen, and it will ping you when it's within 60 seconds of arrival.
+        </p>
+      </div>
+
+      <div class="title">
+        <span class="q">What happens if it rains or snows?</span>
+        <i class="dropdown icon"></i>
+      </div>
+      <div class="content">
+        <p>
+          The chassis is <strong>IP65 weather-sealed</strong> and rated for light rain,
+          snow, and dust. In severe weather, the fleet automatically reroutes to covered
+          paths — or pauses deliveries and notifies you with a new ETA.
+        </p>
+      </div>
+
+      <div class="title">
+        <span class="q">How do I open the cargo compartment?</span>
+        <i class="dropdown icon"></i>
+      </div>
+      <div class="content">
+        <p>
+          When NOMAD-7 arrives, tap <strong>"Unlock"</strong> in the app. The lid pops
+          open for 30 seconds. Prefer no phone? Enter the 4-digit code shown on the
+          robot's display panel.
+        </p>
+      </div>
+
+      <div class="title">
+        <span class="q">Can it climb stairs or curbs?</span>
+        <i class="dropdown icon"></i>
+      </div>
+      <div class="content">
+        <p>
+          It handles <strong>curbs up to 12 cm</strong> and standard ramps with ease.
+          Stairs are out of scope — for upper-floor apartments, NOMAD-7 meets you in
+          the lobby or at the building's delivery hub.
+        </p>
+      </div>
+
+      <div class="title">
+        <span class="q">What if something blocks its path?</span>
+        <i class="dropdown icon"></i>
+      </div>
+      <div class="content">
+        <p>
+          Obstacle avoidance is fully autonomous. If a person, pet, or rogue raccoon
+          blocks the route, NOMAD-7 <strong>stops, waits, and re-plans</strong>. If it's
+          stuck for more than 3 minutes, a human operator steps in remotely.
+        </p>
+      </div>
+
+      <div class="title">
+        <span class="q">How long does the battery last?</span>
+        <i class="dropdown icon"></i>
+      </div>
+      <div class="content">
+        <p>
+          A full charge covers roughly <strong>8 hours or 40 km</strong> of deliveries.
+          Units return to their dock to top up automatically, so you never have to think
+          about it.
+        </p>
+      </div>
+
+      <div class="title">
+        <span class="q">Is my food kept hot (or cold)?</span>
+        <i class="dropdown icon"></i>
+      </div>
+      <div class="content">
+        <p>
+          The compartment has <strong>active thermal control</strong> with two zones —
+          one heated, one chilled. Your order stays within a few degrees of pickup
+          temperature for the entire trip.
+        </p>
+      </div>
+
+      <div class="title">
+        <span class="q">What if my order is wrong or damaged?</span>
+        <i class="dropdown icon"></i>
+      </div>
+      <div class="content">
+        <p>
+          Report it in the app within <strong>2 hours</strong> of delivery. Attach a
+          photo and we'll issue a refund or a free re-delivery — no need to return
+          anything to the robot.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <span>Still stuck? Our humans are online 24/7.</span>
+      <a href="#">Contact support →</a>
+    </div>
+  </main>
+
+  <!-- Fomantic UI requires jQuery -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fomantic-ui@2.9.3/dist/semantic.min.js"></script>
+  <script>
+    $(function () {
+      $('.ui.accordion').accordion({
+        exclusive: true,
+        animateChildren: false,
+        duration: 260
+      });
+    });
+  </script>
+</body>
+</html>
