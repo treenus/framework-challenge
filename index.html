@@ -208,18 +208,6 @@
       -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), rgba(0, 0, 0, 0.4) 100%);
       mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), rgba(0, 0, 0, 0.4) 100%);
     }
-    /* extend the answer box up behind the question so the two read as one card */
-    .ui.styled.accordion .content::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -1px;
-      right: -1px;
-      height: 28px;
-      background: inherit;
-      border-left: 1px solid var(--line);
-      border-right: 1px solid var(--line);
-    }
     .ui.styled.accordion .content p { margin: 0; }
     .ui.styled.accordion .content strong { color: var(--text); font-weight: 600; }
 
