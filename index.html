@@ -112,6 +112,7 @@
 
     /* ---- Accordion panels ---- */
     .ui.styled.accordion {
+      display: flow-root; /* contain child margins so the footer doesn't jump when the last answer closes */
       width: 100%;
       box-shadow: none;
       background: transparent;
@@ -137,6 +138,14 @@
       -webkit-backdrop-filter: blur(10px);
       transition: border-color 0.25s ease, background 0.25s ease,
                   box-shadow 0.25s ease, transform 0.25s ease;
+      /* keep the active question's layer above its answer box so the answer can tuck behind it */
+      z-index: 2;
+    }
+
+    /* Fomantic removes the top border on the first title; restore it
+       so the first question's outline matches the rest */
+    .ui.styled.accordion .title:first-child {
+      border-top: 1px solid var(--line);
     }
 
     .ui.styled.accordion .title:hover,
@@ -181,8 +190,10 @@
 
     /* answer body */
     .ui.styled.accordion .content {
-      padding: 0 24px 22px 24px;
-      margin: -6px 0 14px;
+      position: relative;
+      top: -14px;
+      padding: 22px 24px 22px 24px;
+      margin: -14px 0 0;
       color: var(--muted);
       font-size: 0.96rem;
       line-height: 1.72;
@@ -192,12 +203,29 @@
       border-radius: 0 0 14px 14px;
       background: rgba(9, 15, 27, 0.6);
     }
+    /* soften the question's lower edge where the answer box tucks behind it */
+    .ui.styled.accordion .title.active {
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), rgba(0, 0, 0, 0.4) 100%);
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), rgba(0, 0, 0, 0.4) 100%);
+    }
+    /* extend the answer box up behind the question so the two read as one card */
+    .ui.styled.accordion .content::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -1px;
+      right: -1px;
+      height: 28px;
+      background: inherit;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
     .ui.styled.accordion .content p { margin: 0; }
     .ui.styled.accordion .content strong { color: var(--text); font-weight: 600; }
 
     /* ---- Footer ---- */
     .footer {
-      margin-top: 64px;
+      margin-top: 50px;
       padding-top: 26px;
       border-top: 1px solid rgba(0, 229, 255, 0.14);
       display: flex;
